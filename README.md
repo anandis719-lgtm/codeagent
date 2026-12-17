@@ -126,7 +126,7 @@ text into the conversation, and webhooks POST the payload as JSON.
 
 ## Notes / verify status
 
-- Tested by compilation: yes — Gradle `assembleDebug` run in this workspace; see the build log
+- Tested by compilation: yes — Gradle `assembleDebug` passes via GitHub Actions (run `50042714657`); debug APK artifact `codeagent-debug-apk` produced. Repo: https://github.com/anandis719-lgtm/codeagent
   referenced in the delivery message.
 - Termux RUN_COMMAND and MCP tool calls require a real device/emulator with Termux installed;
   those paths are correct by API contract but were not end-to-end executed here.
