@@ -1,0 +1,3 @@
+-keep class com.v.agent.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CodeAgent</string>
+    <string name="send">Send</string>
+    <string name="settings">Settings</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Deny</string>
+    <string name="command_permission_title">Run command?</string>
+</resources>
