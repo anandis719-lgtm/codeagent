@@ -8,8 +8,8 @@ object CommandSafety {
 
     private data class Rule(val regex: Regex, val reason: String)
     private val rules = listOf(
-        Rule(Regex("""(^|[;&|]\s*)rm\s+(-[a-zA-Z]*\s+)*-?[a-zA-Z]*r[a-zA-Z]*f?\s+(/|~|\$HOME)\s*($|[;&|\s])""", RegexOption.IGNORE_CASE), "recursive delete of root/home"),
-        Rule(Regex("""\brm\s+-[a-zA-Z]*r[a-zA-Z]*f?\s+(/|~|\$HOME)(\s|$)""", RegexOption.IGNORE_CASE), "recursive force delete on root/home"),
+        Rule(Regex("""(^|[;&|]\s*)rm\s+(-[a-zA-Z]*\s+)*-?[a-zA-Z]*r[a-zA-Z]*f?\s+(/|~|${'$'}HOME)\s*($|[;&|\s])""", RegexOption.IGNORE_CASE), "recursive delete of root/home"),
+        Rule(Regex("""\brm\s+-[a-zA-Z]*r[a-zA-Z]*f?\s+(/|~|${'$'}HOME)(\s|$)""", RegexOption.IGNORE_CASE), "recursive force delete on root/home"),
         Rule(Regex("""\bmkfs(\.[a-z0-9]+)?\b""", RegexOption.IGNORE_CASE), "filesystem format"),
         Rule(Regex("""\bdd\s+if=.*\sof=""", RegexOption.IGNORE_CASE), "raw disk write with dd"),
         Rule(Regex("""\bcurl\b[^\n|]*\|\s*(sh|bash|zsh|dash)\b""", RegexOption.IGNORE_CASE), "curl piped to shell"),

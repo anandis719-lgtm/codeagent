@@ -9,7 +9,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.v.agent.domain.model.ChatMessage
 import com.v.agent.ui.components.MessageList
 import com.v.agent.ui.components.ToolApprovalDialog
-import kotlinx.serialization.json.Json
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,7 +47,7 @@ fun ChatScreen(vm: ChatViewModel = viewModel(), onOpenSettings: () -> Unit) {
     pendingTool?.let { call ->
         ToolApprovalDialog(
             callName = call.name,
-            arguments = runCatching { Json.encodeToString(call.arguments) }.getOrDefault(call.arguments.toString()),
+            arguments = call.arguments.toString(),
             onAllow = { vm.decideTool(true) },
             onDeny = { vm.decideTool(false) },
         )

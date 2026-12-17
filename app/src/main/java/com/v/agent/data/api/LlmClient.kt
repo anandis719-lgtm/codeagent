@@ -12,6 +12,7 @@ import okhttp3.*
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.sse.EventSource
+import okhttp3.sse.EventSourceListener
 import okhttp3.sse.EventSources
 import java.util.UUID
 import java.util.concurrent.TimeUnit
