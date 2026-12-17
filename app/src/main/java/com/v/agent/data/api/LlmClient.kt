@@ -299,7 +299,7 @@ class LlmClient(private val profileStore: ProfileStore) {
     ): EventSource {
         var ended = false
         val listener = object : EventSourceListenerCompat() {
-            override fun onEvent(es: EventSource, type: String?, data: String) { onData(data) }
+            override fun onEvent(es: EventSource, id: String?, type: String?, data: String) { onData(data) }
             override fun onFailure(es: EventSource, t: Throwable?, r: Response?) {
                 if (ended) return
                 ended = true
@@ -318,7 +318,7 @@ class LlmClient(private val profileStore: ProfileStore) {
 
 abstract class EventSourceListenerCompat : EventSourceListener() {
     override fun onOpen(es: EventSource, r: Response) {}
-    override fun onEvent(es: EventSource, type: String?, data: String) {}
+    override fun onEvent(es: EventSource, id: String?, type: String?, data: String) {}
     override fun onClosed(es: EventSource) {}
     override fun onFailure(es: EventSource, t: Throwable?, r: Response?) {}
 }

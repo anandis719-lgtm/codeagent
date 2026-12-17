@@ -57,7 +57,7 @@ class McpClient {
 
         val listener = object : EventSourceListener() {
             override fun onOpen(es: EventSource, r: Response) {}
-            override fun onEvent(es: EventSource, type: String?, data: String) {
+            override fun onEvent(es: EventSource, id: String?, type: String?, data: String) {
                 runCatching {
                     val obj = json.parseToJsonElement(data).jsonObject
                     // Server announces the POST endpoint as event: endpoint
